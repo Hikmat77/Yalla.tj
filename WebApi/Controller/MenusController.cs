@@ -1,6 +1,7 @@
 using Application.DTOs.menus;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
@@ -13,6 +14,13 @@ public class MenusController(
 {
     private IMenuService service = menuService;
     private ILogger<MenusController> _logger = logger;
+
+    [HttpGet]
+    public async Task<PagedResponse<MenuDto>> GetMenus([FromQuery] MenuFilter filter)
+    {
+        _logger.LogInformation("GET api/Menus {date}", DateTime.Now);
+        return await service.GetMenusAsync(filter);
+    }
 
     [HttpGet("active")]
     public async Task<ApiResponse<MenuDto>> GetActiveMenu()

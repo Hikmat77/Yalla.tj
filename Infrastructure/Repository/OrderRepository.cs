@@ -1,3 +1,4 @@
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -43,14 +44,42 @@ public class OrderRepository(AppDbContext appDbContext) : IOrderRepository
             }).ToListAsync();
     }
 
-    public Task<List<Order>> GetCompanyOrdersAsync(int companyId)
+    public async Task<PagedResult<Order>> GetCompanyOrdersAsync(int companyId, OrderFilter filter)
     {
-        return _context.Orders
+        var query = _context.Orders
             .Where(x => x.CompanyId == companyId)
+            .AsNoTracking()
             .Include(x => x.OrderItems)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(filter.Status))
+        {
+            var status = filter.Status.Trim().ToLower();
+            query = query.Where(x => x.Status.ToLower() == status);
+        }
+
+        if (filter.FromDate.HasValue)
+        {
+            var fromDate = filter.FromDate.Value.Date;
+            query = query.Where(x => x.OrderDate >= fromDate);
+        }
+
+        if (filter.ToDate.HasValue)
+        {
+            var toDate = filter.ToDate.Value.Date;
+            query = query.Where(x => x.OrderDate <= toDate);
+        }
+
+        var totalCount = await query.CountAsync();
+        var skip = (int)Math.Min((long)(filter.PageNumber - 1) * filter.PageSize, int.MaxValue);
+        var items = await query
             .OrderByDescending(x => x.OrderDate)
             .ThenByDescending(x => x.Id)
+            .Skip(skip)
+            .Take(filter.PageSize)
             .ToListAsync();
+
+        return new PagedResult<Order>(items, totalCount, filter.PageNumber, filter.PageSize);
     }
 
     public async Task<DailySummary> GetDailySummaryAsync(DateTime date)

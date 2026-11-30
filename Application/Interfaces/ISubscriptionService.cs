@@ -1,12 +1,13 @@
 using Application.DTOs.subscriptions;
 using Application.Responses;
+using Domain.Filters;
 
 namespace Application.Interfaces;
 
 public interface ISubscriptionService
 {
-    Task<ApiResponse<List<SubscriptionDto>>> GetCompanySubscriptionsAsync(int companyId);
+    Task<PagedResponse<SubscriptionDto>> GetCompanySubscriptionsAsync(int companyId, SubscriptionFilter filter);
     Task<ApiResponse<string>> CreateSubscriptionAsync(CreateSubscriptionDto request);
     Task<ApiResponse<string>> UpdateSubscriptionStatusAsync(int id, UpdateSubscriptionStatusDto request);
-    Task<ApiResponse<List<SubscriptionDto>>> GetActiveSubscriptionsAsync();
+    Task<PagedResponse<SubscriptionDto>> GetActiveSubscriptionsAsync(SubscriptionFilter filter);
 }

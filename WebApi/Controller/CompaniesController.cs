@@ -2,6 +2,7 @@ using Application.DTOs;
 using Application.DTOs.companies;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
@@ -16,12 +17,10 @@ public class CompaniesController(
     private ILogger<CompaniesController> _logger = logger;
 
     [HttpGet]
-    public async Task<ApiResponse<List<CompanyDto>>> GetCompanies()
+    public async Task<PagedResponse<CompanyDto>> GetCompanies([FromQuery] CompanyFilter filter)
     {
         _logger.LogInformation("GET api/Companies {date}", DateTime.Now);
-        var res = await service.GetAllAsync();
-        Response.StatusCode = (int)res.StatusCode;
-        return res;
+        return await service.GetAllAsync(filter);
     }
 
     [HttpGet("{id:int}")]

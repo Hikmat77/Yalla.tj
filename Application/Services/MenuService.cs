@@ -4,6 +4,7 @@ using Application.Interfaces;
 using Application.Responses;
 using Domain.Interfaces;
 using Domain.Models;
+using Domain.Filters;
 
 namespace Application.Services;
 
@@ -31,6 +32,18 @@ public class MenuService(IMenuRepository menuRepository) : IMenuService
         }
         var items = menu.MenuItems.OrderBy(x => x.Id).ToList();
         return new ApiResponse<MenuDto>(HttpStatusCode.OK, "Menu with given date.", ToDto(menu, items));
+    }
+
+    public async Task<PagedResponse<MenuDto>> GetMenusAsync(MenuFilter filter)
+    {
+        var menus = await repository.GetMenusAsync(filter);
+        var items = menus.Items.Select(x => ToDto(x, x.MenuItems.OrderBy(i => i.Id).ToList())).ToList();
+        return new PagedResponse<MenuDto>(
+            items,
+            menus.TotalCount,
+            menus.PageNumber,
+            menus.PageSize,
+            "List of menus.");
     }
 
     public async Task<ApiResponse<string>> CreateMenuAsync(CreateMenuDto request)

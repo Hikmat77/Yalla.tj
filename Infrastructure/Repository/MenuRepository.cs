@@ -1,3 +1,4 @@
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -19,6 +20,42 @@ public class MenuRepository(AppDbContext appDbContext) : IMenuRepository
     {
         await _context.MenuItems.AddAsync(menuItem);
         return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<PagedResult<Menu>> GetMenusAsync(MenuFilter filter)
+    {
+        var query = _context.Menus
+            .AsNoTracking()
+            .Include(x => x.MenuItems)
+            .AsQueryable();
+
+        if (filter.FromDate.HasValue)
+        {
+            var fromDate = filter.FromDate.Value.Date;
+            query = query.Where(x => x.MenuDate >= fromDate);
+        }
+
+        if (filter.ToDate.HasValue)
+        {
+            var toDate = filter.ToDate.Value.Date;
+            query = query.Where(x => x.MenuDate <= toDate);
+        }
+
+        if (filter.IsActive.HasValue)
+        {
+            query = query.Where(x => x.IsActive == filter.IsActive.Value);
+        }
+
+        var totalCount = await query.CountAsync();
+        var skip = (int)Math.Min((long)(filter.PageNumber - 1) * filter.PageSize, int.MaxValue);
+        var items = await query
+            .OrderByDescending(x => x.MenuDate)
+            .ThenByDescending(x => x.Id)
+            .Skip(skip)
+            .Take(filter.PageSize)
+            .ToListAsync();
+
+        return new PagedResult<Menu>(items, totalCount, filter.PageNumber, filter.PageSize);
     }
 
     public Task<Menu?> GetMenuAsync(int id)

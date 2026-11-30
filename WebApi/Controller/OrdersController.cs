@@ -1,6 +1,7 @@
 using Application.DTOs.orders;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
@@ -15,10 +16,12 @@ public class OrdersController(
     private ILogger<OrdersController> _logger = logger;
 
     [HttpGet("company/{companyId:int}")]
-    public async Task<ApiResponse<List<OrderDto>>> GetCompanyOrders(int companyId)
+    public async Task<PagedResponse<OrderDto>> GetCompanyOrders(
+        int companyId,
+        [FromQuery] OrderFilter filter)
     {
         _logger.LogInformation("GET api/Orders/company/{companyId} {date}", companyId, DateTime.Now);
-        var res = await service.GetCompanyOrdersAsync(companyId);
+        var res = await service.GetCompanyOrdersAsync(companyId, filter);
         Response.StatusCode = (int)res.StatusCode;
         return res;
     }

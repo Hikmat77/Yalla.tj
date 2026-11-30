@@ -5,6 +5,7 @@ using Application.Interfaces;
 using Application.Responses;
 using Domain.Interfaces;
 using Domain.Models;
+using Domain.Filters;
 
 namespace Application.Services;
 
@@ -12,10 +13,10 @@ public class CompanyService(ICompanyRepository companyRepository) : ICompanyServ
 {
     private ICompanyRepository repository = companyRepository;
 
-    public async Task<ApiResponse<List<CompanyDto>>> GetAllAsync()
+    public async Task<PagedResponse<CompanyDto>> GetAllAsync(CompanyFilter filter)
     {
-        var companies = await repository.GetCompaniesAsync();
-        var res = companies.Select(x => new CompanyDto()
+        var companies = await repository.GetCompaniesAsync(filter);
+        var items = companies.Items.Select(x => new CompanyDto()
         {
             Id = x.Id,
             Name = x.Name,
@@ -23,7 +24,12 @@ public class CompanyService(ICompanyRepository companyRepository) : ICompanyServ
             Phone = x.Phone,
             Email = x.Email
         }).ToList();
-        return new ApiResponse<List<CompanyDto>>(HttpStatusCode.OK, "List of companies.", res);
+        return new PagedResponse<CompanyDto>(
+            items,
+            companies.TotalCount,
+            companies.PageNumber,
+            companies.PageSize,
+            "List of companies.");
     }
 
     public async Task<ApiResponse<CompanyDto>> GetByIdAsync(int id)

@@ -5,6 +5,7 @@ using Application.Responses;
 using Domain.Enums;
 using Domain.Interfaces;
 using Domain.Models;
+using Domain.Filters;
 
 namespace Application.Services;
 
@@ -17,15 +18,19 @@ public class OrderService(
     private ICompanyRepository _companyRepository = companyRepository;
     private IMenuRepository _menuRepository = menuRepository;
 
-    public async Task<ApiResponse<List<OrderDto>>> GetCompanyOrdersAsync(int companyId)
+    public async Task<PagedResponse<OrderDto>> GetCompanyOrdersAsync(int companyId, OrderFilter filter)
     {
         var company = await _companyRepository.GetCompanyAsync(companyId);
         if (company == null)
         {
-            return new ApiResponse<List<OrderDto>>(HttpStatusCode.NotFound, "Company not found.");
+            return new PagedResponse<OrderDto>(
+                HttpStatusCode.NotFound,
+                "Company not found.",
+                filter.PageNumber,
+                filter.PageSize);
         }
-        var orders = await repository.GetCompanyOrdersAsync(companyId);
-        var res = orders.Select(x => new OrderDto()
+        var orders = await repository.GetCompanyOrdersAsync(companyId, filter);
+        var items = orders.Items.Select(x => new OrderDto()
         {
             Id = x.Id,
             CompanyId = x.CompanyId,
@@ -40,7 +45,12 @@ public class OrderService(
                 Price = i.Price
             }).ToList()
         }).ToList();
-        return new ApiResponse<List<OrderDto>>(HttpStatusCode.OK, "List of orders of the company.", res);
+        return new PagedResponse<OrderDto>(
+            items,
+            orders.TotalCount,
+            orders.PageNumber,
+            orders.PageSize,
+            "List of orders of the company.");
     }
 
     public async Task<ApiResponse<string>> CreateOrderAsync(CreateOrderDto request)

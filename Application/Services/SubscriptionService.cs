@@ -4,6 +4,7 @@ using Application.Interfaces;
 using Application.Responses;
 using Domain.Interfaces;
 using Domain.Models;
+using Domain.Filters;
 
 namespace Application.Services;
 
@@ -14,16 +15,27 @@ public class SubscriptionService(
     private ISubscriptionRepository repository = subscriptionRepository;
     private ICompanyRepository _companyRepository = companyRepository;
 
-    public async Task<ApiResponse<List<SubscriptionDto>>> GetCompanySubscriptionsAsync(int companyId)
+    public async Task<PagedResponse<SubscriptionDto>> GetCompanySubscriptionsAsync(
+        int companyId,
+        SubscriptionFilter filter)
     {
         var company = await _companyRepository.GetCompanyAsync(companyId);
         if (company == null)
         {
-            return new ApiResponse<List<SubscriptionDto>>(HttpStatusCode.NotFound, "Company not found.");
+            return new PagedResponse<SubscriptionDto>(
+                HttpStatusCode.NotFound,
+                "Company not found.",
+                filter.PageNumber,
+                filter.PageSize);
         }
-        var subscriptions = await repository.GetCompanySubscriptionsAsync(companyId);
-        var res = subscriptions.Select(ToDto).ToList();
-        return new ApiResponse<List<SubscriptionDto>>(HttpStatusCode.OK, "List of subscriptions of the company.", res);
+        var subscriptions = await repository.GetCompanySubscriptionsAsync(companyId, filter);
+        var items = subscriptions.Items.Select(ToDto).ToList();
+        return new PagedResponse<SubscriptionDto>(
+            items,
+            subscriptions.TotalCount,
+            subscriptions.PageNumber,
+            subscriptions.PageSize,
+            "List of subscriptions of the company.");
     }
 
     public async Task<ApiResponse<string>> CreateSubscriptionAsync(CreateSubscriptionDto request)
@@ -61,11 +73,16 @@ public class SubscriptionService(
         : new ApiResponse<string>(HttpStatusCode.NotFound, "Subscription not found.");
     }
 
-    public async Task<ApiResponse<List<SubscriptionDto>>> GetActiveSubscriptionsAsync()
+    public async Task<PagedResponse<SubscriptionDto>> GetActiveSubscriptionsAsync(SubscriptionFilter filter)
     {
-        var subscriptions = await repository.GetActiveSubscriptionsAsync();
-        var res = subscriptions.Select(ToDto).ToList();
-        return new ApiResponse<List<SubscriptionDto>>(HttpStatusCode.OK, "List of active subscriptions.", res);
+        var subscriptions = await repository.GetActiveSubscriptionsAsync(filter);
+        var items = subscriptions.Items.Select(ToDto).ToList();
+        return new PagedResponse<SubscriptionDto>(
+            items,
+            subscriptions.TotalCount,
+            subscriptions.PageNumber,
+            subscriptions.PageSize,
+            "List of active subscriptions.");
     }
 
     private SubscriptionDto ToDto(Subscription x)

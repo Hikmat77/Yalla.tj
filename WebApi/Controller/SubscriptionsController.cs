@@ -1,6 +1,7 @@
 using Application.DTOs.subscriptions;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
@@ -15,10 +16,12 @@ public class SubscriptionsController(
     private ILogger<SubscriptionsController> _logger = logger;
 
     [HttpGet("company/{companyId:int}")]
-    public async Task<ApiResponse<List<SubscriptionDto>>> GetCompanySubscriptions(int companyId)
+    public async Task<PagedResponse<SubscriptionDto>> GetCompanySubscriptions(
+        int companyId,
+        [FromQuery] SubscriptionFilter filter)
     {
         _logger.LogInformation("GET api/Subscriptions/company/{companyId} {date}", companyId, DateTime.Now);
-        var res = await service.GetCompanySubscriptionsAsync(companyId);
+        var res = await service.GetCompanySubscriptionsAsync(companyId, filter);
         Response.StatusCode = (int)res.StatusCode;
         return res;
     }
@@ -42,11 +45,10 @@ public class SubscriptionsController(
     }
 
     [HttpGet("active")]
-    public async Task<ApiResponse<List<SubscriptionDto>>> GetActiveSubscriptions()
+    public async Task<PagedResponse<SubscriptionDto>> GetActiveSubscriptions(
+        [FromQuery] SubscriptionFilter filter)
     {
         _logger.LogInformation("GET api/Subscriptions/active {date}", DateTime.Now);
-        var res = await service.GetActiveSubscriptionsAsync();
-        Response.StatusCode = (int)res.StatusCode;
-        return res;
+        return await service.GetActiveSubscriptionsAsync(filter);
     }
 }

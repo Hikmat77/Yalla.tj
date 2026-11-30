@@ -1,3 +1,4 @@
+using Domain.Filters;
 using Domain.Models;
 
 namespace Domain.Interfaces;
@@ -8,5 +9,5 @@ public interface ICompanyRepository
     Task<bool> UpdateCompanyAsync(Company company);
     Task<bool> DeleteCompanyAsync(int id);
     Task<Company?> GetCompanyAsync(int id);
-    Task<List<Company>> GetCompaniesAsync();
+    Task<PagedResult<Company>> GetCompaniesAsync(CompanyFilter filter);
 }

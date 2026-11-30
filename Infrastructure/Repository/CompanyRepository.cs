@@ -1,3 +1,4 @@
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -27,9 +28,43 @@ public class CompanyRepository(AppDbContext appDbContext) : ICompanyRepository
         return await _context.SaveChangesAsync() > 0;
     }
 
-    public Task<List<Company>> GetCompaniesAsync()
+    public async Task<PagedResult<Company>> GetCompaniesAsync(CompanyFilter filter)
     {
-        return _context.Companies.OrderBy(x => x.Id).ToListAsync();
+        var query = _context.Companies.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(filter.Name))
+        {
+            var name = filter.Name.Trim();
+            query = query.Where(x => x.Name.Contains(name));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Address))
+        {
+            var address = filter.Address.Trim();
+            query = query.Where(x => x.Address.Contains(address));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Phone))
+        {
+            var phone = filter.Phone.Trim();
+            query = query.Where(x => x.Phone.Contains(phone));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Email))
+        {
+            var email = filter.Email.Trim();
+            query = query.Where(x => x.Email.Contains(email));
+        }
+
+        var totalCount = await query.CountAsync();
+        var skip = (int)Math.Min((long)(filter.PageNumber - 1) * filter.PageSize, int.MaxValue);
+        var items = await query
+            .OrderBy(x => x.Id)
+            .Skip(skip)
+            .Take(filter.PageSize)
+            .ToListAsync();
+
+        return new PagedResult<Company>(items, totalCount, filter.PageNumber, filter.PageSize);
     }
 
     public Task<Company?> GetCompanyAsync(int id)
