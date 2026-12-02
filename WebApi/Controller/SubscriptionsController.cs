@@ -2,11 +2,13 @@ using Application.DTOs.subscriptions;
 using Application.Interfaces;
 using Application.Responses;
 using Domain.Filters;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")]
 public class SubscriptionsController(
     ISubscriptionService subscriptionService,
@@ -27,6 +29,7 @@ public class SubscriptionsController(
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ApiResponse<string>> AddSubscription(CreateSubscriptionDto request)
     {
         _logger.LogInformation("POST api/Subscriptions {date}", DateTime.Now);
@@ -36,6 +39,7 @@ public class SubscriptionsController(
     }
 
     [HttpPut("{id:int}/status")]
+    [Authorize(Roles = "Admin")]
     public async Task<ApiResponse<string>> UpdateSubscriptionStatus(int id, UpdateSubscriptionStatusDto request)
     {
         _logger.LogInformation("PUT api/Subscriptions/{id}/status {date}", id, DateTime.Now);

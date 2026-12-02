@@ -2,11 +2,13 @@ using Application.DTOs.menus;
 using Application.Interfaces;
 using Application.Responses;
 using Domain.Filters;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")]
 public class MenusController(
     IMenuService menuService,
@@ -41,6 +43,7 @@ public class MenusController(
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ApiResponse<string>> AddMenu(CreateMenuDto request)
     {
         _logger.LogInformation("POST api/Menus {date}", DateTime.Now);
@@ -50,6 +53,7 @@ public class MenusController(
     }
 
     [HttpPost("{menuId:int}/items")]
+    [Authorize(Roles = "Admin")]
     public async Task<ApiResponse<string>> AddMenuItem(int menuId, CreateMenuItemDto request)
     {
         _logger.LogInformation("POST api/Menus/{menuId}/items {date}", menuId, DateTime.Now);

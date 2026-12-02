@@ -2,11 +2,13 @@ using Application.DTOs.orders;
 using Application.Interfaces;
 using Application.Responses;
 using Domain.Filters;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")]
 public class OrdersController(
     IOrderService orderService,
@@ -36,6 +38,7 @@ public class OrdersController(
     }
 
     [HttpPut("{id:int}/status")]
+    [Authorize(Roles = "Admin")]
     public async Task<ApiResponse<string>> UpdateOrderStatus(int id, UpdateOrderStatusDto request)
     {
         _logger.LogInformation("PUT api/Orders/{id}/status {date}", id, DateTime.Now);
@@ -54,6 +57,7 @@ public class OrdersController(
     }
 
     [HttpGet("company-statistics")]
+    [Authorize(Roles = "Admin")]
     public async Task<ApiResponse<List<CompanyStatisticsDto>>> GetCompanyOrderStatistics()
     {
         _logger.LogInformation("GET api/Orders/company-statistics {date}", DateTime.Now);
