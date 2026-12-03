@@ -1,59 +1,69 @@
 using Application.DTOs.auth;
 using Domain.Models;
-using Infrastructure.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using WebAPI.Services;
 
 namespace WebAPI.Controllers;
 
 [ApiController]
 [Route("auth")]
-public sealed class AuthController(AppDbContext db, TokenService tokenService) : ControllerBase
+public sealed class AuthController(
+    UserManager<AppUser> userManager,
+    SignInManager<AppUser> signInManager,
+    TokenService tokenService) : ControllerBase
 {
-    private readonly PasswordHasher<AppUser> _passwordHasher = new();
-
+    // POST /auth/register
     [AllowAnonymous]
     [HttpPost("register")]
     public async Task<IActionResult> Register(AuthRequest request)
     {
-        var username = request.Username.Trim();
-        await using var transaction = await db.Database.BeginTransactionAsync(
-            System.Data.IsolationLevel.Serializable);
+        var user = new AppUser { UserName = request.Username.Trim() };
 
-        if (await db.AppUsers.AnyAsync(user => user.Username == username))
-            return Conflict(new { message = "User already exists." });
+        var result = await userManager.CreateAsync(user, request.Password);
+        if (!result.Succeeded)
+        {
+            if (result.Errors.Any(e => e.Code == "DuplicateUserName"))
+                return Conflict(new { message = "User already exists." });
 
-        var isFirstUser = !await db.AppUsers.AnyAsync();
-        var user = new AppUser { Username = username, Role = isFirstUser ? "Admin" : "User" };
-        user.PasswordHash = _passwordHasher.HashPassword(user, request.Password);
-        db.AppUsers.Add(user);
-        await db.SaveChangesAsync();
-        await transaction.CommitAsync();
+            return BadRequest(result.Errors);
+        }
+
+        await userManager.AddToRoleAsync(user, "User");
 
         return StatusCode(StatusCodes.Status201Created, new
         {
             message = "Registered successfully.",
-            role = user.Role
+            role = "User"
         });
     }
 
+    // POST /auth/login
     [AllowAnonymous]
     [HttpPost("login")]
     public async Task<IActionResult> Login(AuthRequest request)
     {
-        var username = request.Username.Trim();
-        var user = await db.AppUsers.FirstOrDefaultAsync(candidate => candidate.Username == username);
-        if (user is null ||
-            _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) ==
-            PasswordVerificationResult.Failed)
+        var user = await userManager.FindByNameAsync(request.Username.Trim());
+        if (user is null)
             return Unauthorized(new { message = "Wrong username or password." });
 
-        return Ok(new AuthResponse(tokenService.CreateToken(user), user.Role));
+        var result = await signInManager.CheckPasswordSignInAsync(
+            user, request.Password, lockoutOnFailure: true);
+
+        if (result.IsLockedOut)
+            return StatusCode(423, new { message = "Account is locked. Try again later." });
+
+        if (!result.Succeeded)
+            return Unauthorized(new { message = "Wrong username or password." });
+
+        var roles = await userManager.GetRolesAsync(user);
+        var token = tokenService.CreateToken(user, roles);
+
+        return Ok(new AuthResponse(token, roles.FirstOrDefault() ?? "User"));
     }
 
+    // POST /auth/logout
     [Authorize]
     [HttpPost("logout")]
     public IActionResult Logout() =>

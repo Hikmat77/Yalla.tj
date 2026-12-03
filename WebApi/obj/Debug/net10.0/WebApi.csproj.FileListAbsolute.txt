@@ -147,3 +147,4 @@ C:\Users\firuz\OneDrive\Desktop\Yalla.tj\WebApi\bin\Debug\net10.0\Microsoft.Iden
 C:\Users\firuz\OneDrive\Desktop\Yalla.tj\WebApi\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 C:\Users\firuz\OneDrive\Desktop\Yalla.tj\WebApi\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\firuz\OneDrive\Desktop\Yalla.tj\WebApi\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\firuz\OneDrive\Desktop\Yalla.tj\WebApi\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
