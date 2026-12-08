@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "fzmSPLb9Fj8=",
+  "dgSpecHash": "pcPQua6VOG8=",
   "success": true,
-  "projectFilePath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Infrastructure\\Infrastructure.csproj",
+  "projectFilePath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Infrastructure\\Infrastructure.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\firuz\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\firuz\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\10.0.15\\microsoft.aspnetcore.cryptography.internal.10.0.15.nupkg.sha512",

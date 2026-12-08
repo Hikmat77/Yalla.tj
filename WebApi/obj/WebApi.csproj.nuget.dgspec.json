@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\WebApi\\WebApi.csproj": {}
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\WebApi\\WebApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\Application.csproj": {
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\Application.csproj",
+        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\Application.csproj",
         "projectName": "Application",
-        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\Application.csproj",
+        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\Application.csproj",
         "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\obj\\",
+        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -27,8 +27,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj"
               }
             }
           }
@@ -343,14 +343,14 @@
         }
       }
     },
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj": {
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj",
+        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -684,14 +684,14 @@
         }
       }
     },
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Infrastructure\\Infrastructure.csproj": {
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Infrastructure\\Infrastructure.csproj",
+        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -707,8 +707,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj"
               }
             }
           }
@@ -1039,14 +1039,14 @@
         }
       }
     },
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\WebApi\\WebApi.csproj": {
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\WebApi\\WebApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\WebApi\\WebApi.csproj",
+        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\WebApi\\WebApi.csproj",
         "projectName": "WebApi",
-        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\WebApi\\WebApi.csproj",
+        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\WebApi\\WebApi.csproj",
         "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\WebApi\\obj\\",
+        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\WebApi\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -1062,14 +1062,14 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\Application.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\Application.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\Application.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\Application.csproj"
               },
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj"
               },
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Infrastructure\\Infrastructure.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
@@ -1091,6 +1091,10 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "MailKit": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            },
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
               "target": "Package",
               "version": "[10.0.15, )"
@@ -1100,6 +1104,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[10.0.*, )"
+            },
+            "Quartz.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[4.9.2, )"
             },
             "Serilog.AspNetCore": {
               "target": "Package",

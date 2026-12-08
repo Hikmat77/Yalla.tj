@@ -15,6 +15,22 @@
           }
         }
       },
+      "MailKit/5.0.0": {
+        "type": "package",
+        "dependencies": {
+          "MimeKit.Core": "5.0.0"
+        },
+        "compile": {
+          "lib/net10.0/MailKit.dll": {
+            "related": ".dll.config;.pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/MailKit.dll": {
+            "related": ".dll.config;.pdb;.xml"
+          }
+        }
+      },
       "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.15": {
         "type": "package",
         "dependencies": {
@@ -619,6 +635,19 @@
           }
         }
       },
+      "MimeKit.Core/5.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/MimeKit.Core.dll": {
+            "related": ".dll.config;.pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/MimeKit.Core.dll": {
+            "related": ".dll.config;.pdb;.xml"
+          }
+        }
+      },
       "Mono.TextTemplating/3.0.0": {
         "type": "package",
         "dependencies": {
@@ -676,6 +705,28 @@
           "lib/net10.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll": {
             "related": ".xml"
           }
+        }
+      },
+      "Quartz/4.9.2": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Quartz.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Quartz.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net10.0/Quartz.targets": {}
+        }
+      },
+      "Quartz.Extensions.Hosting/4.9.2": {
+        "type": "package",
+        "dependencies": {
+          "Quartz": "4.9.2"
         }
       },
       "Serilog/4.3.0": {
@@ -1099,6 +1150,47 @@
         "lib/netstandard2.0/Humanizer.dll",
         "lib/netstandard2.0/Humanizer.xml",
         "logo.png"
+      ]
+    },
+    "MailKit/5.0.0": {
+      "sha512": "PG6hnsklTzd/iK9A6j03OxDOas9mh8zOBkbPzcsLmFOODE8Hw3HTy7HAKiJvVHXNpKc3/KMVG/4QvOAKCBbGhA==",
+      "type": "package",
+      "path": "mailkit/5.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "docs/ExchangeOAuth2.md",
+        "docs/FAQ.md",
+        "docs/GMailOAuth2.md",
+        "docs/PortingGuide.md",
+        "docs/README.md",
+        "icons/mailkit-50.png",
+        "lib/net10.0/MailKit.dll",
+        "lib/net10.0/MailKit.dll.config",
+        "lib/net10.0/MailKit.pdb",
+        "lib/net10.0/MailKit.xml",
+        "lib/net462/MailKit.dll",
+        "lib/net462/MailKit.pdb",
+        "lib/net462/MailKit.xml",
+        "lib/net47/MailKit.dll",
+        "lib/net47/MailKit.pdb",
+        "lib/net47/MailKit.xml",
+        "lib/net48/MailKit.dll",
+        "lib/net48/MailKit.pdb",
+        "lib/net48/MailKit.xml",
+        "lib/net8.0/MailKit.dll",
+        "lib/net8.0/MailKit.dll.config",
+        "lib/net8.0/MailKit.pdb",
+        "lib/net8.0/MailKit.xml",
+        "lib/netstandard2.0/MailKit.dll",
+        "lib/netstandard2.0/MailKit.pdb",
+        "lib/netstandard2.0/MailKit.xml",
+        "lib/netstandard2.1/MailKit.dll",
+        "lib/netstandard2.1/MailKit.dll.config",
+        "lib/netstandard2.1/MailKit.pdb",
+        "lib/netstandard2.1/MailKit.xml",
+        "mailkit.5.0.0.nupkg.sha512",
+        "mailkit.nuspec"
       ]
     },
     "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.15": {
@@ -2802,6 +2894,44 @@
         "microsoft.visualstudio.solutionpersistence.nuspec"
       ]
     },
+    "MimeKit.Core/5.0.0": {
+      "sha512": "0RLaVyex/BjUGqiw9xtGwzyCMaBcsu33Rth61bDCeVeQaaQK7tjcy4TA+nHKTqwUdp4OGd+gnhuq2fuR+c20qA==",
+      "type": "package",
+      "path": "mimekit.core/5.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "docs/FAQ.md",
+        "docs/README.md",
+        "icons/mimekit-50.png",
+        "lib/net10.0/MimeKit.Core.dll",
+        "lib/net10.0/MimeKit.Core.dll.config",
+        "lib/net10.0/MimeKit.Core.pdb",
+        "lib/net10.0/MimeKit.Core.xml",
+        "lib/net462/MimeKit.Core.dll",
+        "lib/net462/MimeKit.Core.pdb",
+        "lib/net462/MimeKit.Core.xml",
+        "lib/net47/MimeKit.Core.dll",
+        "lib/net47/MimeKit.Core.pdb",
+        "lib/net47/MimeKit.Core.xml",
+        "lib/net48/MimeKit.Core.dll",
+        "lib/net48/MimeKit.Core.pdb",
+        "lib/net48/MimeKit.Core.xml",
+        "lib/net8.0/MimeKit.Core.dll",
+        "lib/net8.0/MimeKit.Core.dll.config",
+        "lib/net8.0/MimeKit.Core.pdb",
+        "lib/net8.0/MimeKit.Core.xml",
+        "lib/netstandard2.0/MimeKit.Core.dll",
+        "lib/netstandard2.0/MimeKit.Core.pdb",
+        "lib/netstandard2.0/MimeKit.Core.xml",
+        "lib/netstandard2.1/MimeKit.Core.dll",
+        "lib/netstandard2.1/MimeKit.Core.dll.config",
+        "lib/netstandard2.1/MimeKit.Core.pdb",
+        "lib/netstandard2.1/MimeKit.Core.xml",
+        "mimekit.core.5.0.0.nupkg.sha512",
+        "mimekit.core.nuspec"
+      ]
+    },
     "Mono.TextTemplating/3.0.0": {
       "sha512": "YqueG52R/Xej4VVbKuRIodjiAhV0HR/XVbLbNrJhCZnzjnSjgMJ/dCdV0akQQxavX6hp/LC6rqLGLcXeQYU7XA==",
       "type": "package",
@@ -2881,6 +3011,38 @@
         "npgsql.entityframeworkcore.postgresql.10.0.4.nupkg.sha512",
         "npgsql.entityframeworkcore.postgresql.nuspec",
         "postgresql.png"
+      ]
+    },
+    "Quartz/4.9.2": {
+      "sha512": "Rv0P5tFLHQH1TL6EVrdGUh2gWrv8A1HRPMHJaip9qBypjDqvTm7OfQ622i1FisOber/O9R81sN5dLNyKc4uKJg==",
+      "type": "package",
+      "path": "quartz/4.9.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "analyzers/dotnet/cs/Quartz.Analyzers.dll",
+        "buildTransitive/net10.0/Quartz.targets",
+        "lib/net10.0/Quartz.dll",
+        "lib/net10.0/Quartz.xml",
+        "lib/net11.0/Quartz.dll",
+        "lib/net11.0/Quartz.xml",
+        "quartz-logo-small.png",
+        "quartz.4.9.2.nupkg.sha512",
+        "quartz.nuspec"
+      ]
+    },
+    "Quartz.Extensions.Hosting/4.9.2": {
+      "sha512": "v1AnlTdmRNDLfWJbcnVOHuIZ+hwXzyFIzPtYMToSEq5zNvne4KnoF4RYH+atWhZ4jKQk3DxGdgUUHNP2BRqo1g==",
+      "type": "package",
+      "path": "quartz.extensions.hosting/4.9.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "quartz-logo-small.png",
+        "quartz.extensions.hosting.4.9.2.nupkg.sha512",
+        "quartz.extensions.hosting.nuspec"
       ]
     },
     "Serilog/4.3.0": {
@@ -3402,8 +3564,10 @@
       "Application >= 1.0.0",
       "Domain >= 1.0.0",
       "Infrastructure >= 1.0.0",
+      "MailKit >= 5.0.0",
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 10.0.15",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.*",
+      "Quartz.Extensions.Hosting >= 4.9.2",
       "Serilog.AspNetCore >= 10.0.0",
       "Serilog.Sinks.File >= 7.0.0",
       "Swashbuckle.AspNetCore >= 11.0.1"
@@ -3415,11 +3579,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\WebApi\\WebApi.csproj",
+      "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\WebApi\\WebApi.csproj",
       "projectName": "WebApi",
-      "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\WebApi\\WebApi.csproj",
+      "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\WebApi\\WebApi.csproj",
       "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\WebApi\\obj\\",
+      "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\WebApi\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -3435,14 +3599,14 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\Application.csproj": {
-              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\Application.csproj"
+            "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\Application.csproj": {
+              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\Application.csproj"
             },
-            "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj": {
-              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj"
+            "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj": {
+              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj"
             },
-            "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Infrastructure\\Infrastructure.csproj": {
-              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Infrastructure\\Infrastructure.csproj"
+            "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Infrastructure\\Infrastructure.csproj": {
+              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Infrastructure\\Infrastructure.csproj"
             }
           }
         }
@@ -3464,6 +3628,10 @@
         "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
+          "MailKit": {
+            "target": "Package",
+            "version": "[5.0.0, )"
+          },
           "Microsoft.AspNetCore.Authentication.JwtBearer": {
             "target": "Package",
             "version": "[10.0.15, )"
@@ -3473,6 +3641,10 @@
             "suppressParent": "All",
             "target": "Package",
             "version": "[10.0.*, )"
+          },
+          "Quartz.Extensions.Hosting": {
+            "target": "Package",
+            "version": "[4.9.2, )"
           },
           "Serilog.AspNetCore": {
             "target": "Package",

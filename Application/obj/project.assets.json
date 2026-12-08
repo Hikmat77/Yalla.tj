@@ -882,11 +882,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\Application.csproj",
+      "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\Application.csproj",
       "projectName": "Application",
-      "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\Application.csproj",
+      "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\Application.csproj",
       "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Application\\obj\\",
+      "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Application\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -902,8 +902,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj": {
-              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj"
+            "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj": {
+              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj"
             }
           }
         }

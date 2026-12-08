@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj": {}
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj": {}
   },
   "projects": {
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj": {
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\Domain.csproj",
+        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Yalla.tj\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\Yalla.tj\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
