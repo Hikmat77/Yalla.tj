@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Caching.Memory;
+using System.Text.Json;
 using System.Net;
 using Application.DTOs.menus;
 using Application.Interfaces;
@@ -8,8 +10,9 @@ using Domain.Filters;
 
 namespace Application.Services;
 
-public class MenuService(IMenuRepository menuRepository) : IMenuService
+public class MenuService(IMenuRepository menuRepository, IMemoryCache memoryCache) : IMenuService
 {
+    private readonly IMemoryCache _cache = memoryCache;
     private IMenuRepository repository = menuRepository;
 
     public async Task<ApiResponse<MenuDto>> GetActiveMenuAsync()
@@ -36,14 +39,23 @@ public class MenuService(IMenuRepository menuRepository) : IMenuService
 
     public async Task<PagedResponse<MenuDto>> GetMenusAsync(MenuFilter filter)
     {
-        var menus = await repository.GetMenusAsync(filter);
-        var items = menus.Items.Select(x => ToDto(x, x.MenuItems.OrderBy(i => i.Id).ToList())).ToList();
-        return new PagedResponse<MenuDto>(
-            items,
-            menus.TotalCount,
-            menus.PageNumber,
-            menus.PageSize,
-            "List of menus.");
+        var version = _cache.GetOrCreate(CacheKeys.Version, _ => Guid.NewGuid());
+        var cacheKey = $"menu:getmenus:{version}:" + JsonSerializer.Serialize(new { filter });
+
+        return (await _cache.GetOrCreateAsync(cacheKey, async entry =>
+        {
+            entry.SlidingExpiration = TimeSpan.FromMinutes(2);
+            entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(30);
+
+            var menus = await repository.GetMenusAsync(filter);
+            var items = menus.Items.Select(x => ToDto(x, x.MenuItems.OrderBy(i => i.Id).ToList())).ToList();
+            return new PagedResponse<MenuDto>(
+                items,
+                menus.TotalCount,
+                menus.PageNumber,
+                menus.PageSize,
+                "List of menus.");
+        }))!;
     }
 
     public async Task<ApiResponse<string>> CreateMenuAsync(CreateMenuDto request)
@@ -54,6 +66,7 @@ public class MenuService(IMenuRepository menuRepository) : IMenuService
             IsActive = request.IsActive
         };
         var res = await repository.AddMenuAsync(menu);
+        _cache.Remove(CacheKeys.Version);
         return res == true
         ? new ApiResponse<string>(HttpStatusCode.Created, "Added!")
         : new ApiResponse<string>(HttpStatusCode.InternalServerError, "Not added.");
@@ -75,6 +88,7 @@ public class MenuService(IMenuRepository menuRepository) : IMenuService
             Category = request.Category
         };
         var res = await repository.AddMenuItemAsync(menuItem);
+        _cache.Remove(CacheKeys.Version);
         return res == true
         ? new ApiResponse<string>(HttpStatusCode.Created, "Added!")
         : new ApiResponse<string>(HttpStatusCode.InternalServerError, "Not added.");

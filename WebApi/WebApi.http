@@ -1,6 +1,19 @@
 @WebApi_HostAddress = http://localhost:5256
+@token = paste-jwt-here
 
-GET {{WebApi_HostAddress}}/weatherforecast/
-Accept: application/json
+### Login (v1)
+POST {{WebApi_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
 
-###
+{
+  "username": "admin",
+  "password": "Admin@12345"
+}
+
+### List (v1)
+GET {{WebApi_HostAddress}}/api/v1/companies
+Authorization: Bearer {{token}}
+
+### List (v2)
+GET {{WebApi_HostAddress}}/api/v2/companies
+Authorization: Bearer {{token}}

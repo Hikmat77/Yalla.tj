@@ -1,28 +1,60 @@
 using Domain.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Infrastructure.Data;
 
 public static class IdentitySeeder
 {
-    public static async Task SeedAsync(IServiceProvider services)
+    public static async Task SeedAsync(IServiceProvider services, IConfiguration configuration)
     {
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         var userManager = services.GetRequiredService<UserManager<AppUser>>();
 
-        foreach (var role in new[] { "Admin", "User" })
+        foreach (var roleName in new[] { "Admin", "User" })
         {
-            if (!await roleManager.RoleExistsAsync(role))
-                await roleManager.CreateAsync(new IdentityRole(role));
+            if (await roleManager.RoleExistsAsync(roleName))
+                continue;
+
+            var roleResult = await roleManager.CreateAsync(new IdentityRole(roleName));
+            if (!roleResult.Succeeded && !await roleManager.RoleExistsAsync(roleName))
+            {
+                var errors = string.Join(", ", roleResult.Errors.Select(error => error.Description));
+                throw new InvalidOperationException($"Could not create the '{roleName}' role: {errors}");
+            }
         }
 
-        if (await userManager.FindByNameAsync("admin") is null)
+        var adminUsername = configuration["Identity:Admin:Username"];
+        var adminPassword = configuration["Identity:Admin:Password"];
+        if (string.IsNullOrWhiteSpace(adminUsername) && string.IsNullOrWhiteSpace(adminPassword))
+            return;
+
+        if (string.IsNullOrWhiteSpace(adminUsername) || string.IsNullOrWhiteSpace(adminPassword))
+            throw new InvalidOperationException(
+                "Both Identity:Admin:Username and Identity:Admin:Password must be configured to seed an admin.");
+
+        var admin = await userManager.FindByNameAsync(adminUsername);
+        if (admin is null)
         {
-            var admin = new AppUser { UserName = "admin", FullName = "Administrator" };
-            var result = await userManager.CreateAsync(admin, "Admin@12345");
-            if (result.Succeeded)
-                await userManager.AddToRoleAsync(admin, "Admin");
+            var adminEmail = configuration["Identity:Admin:Email"] ?? $"{adminUsername}@yalla.local";
+            admin = new AppUser { UserName = adminUsername, Email = adminEmail, FullName = "Administrator" };
+            var userResult = await userManager.CreateAsync(admin, adminPassword);
+            if (!userResult.Succeeded)
+            {
+                var errors = string.Join(", ", userResult.Errors.Select(error => error.Description));
+                throw new InvalidOperationException($"Could not create the configured admin user: {errors}");
+            }
+        }
+
+        if (!await userManager.IsInRoleAsync(admin, "Admin"))
+        {
+            var roleResult = await userManager.AddToRoleAsync(admin, "Admin");
+            if (!roleResult.Succeeded)
+            {
+                var errors = string.Join(", ", roleResult.Errors.Select(error => error.Description));
+                throw new InvalidOperationException($"Could not assign the Admin role: {errors}");
+            }
         }
     }
 }
